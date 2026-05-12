@@ -3,6 +3,16 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm install
 
+# Dev image: source is mounted at runtime by docker-compose.dev.yml, so we
+# only need node_modules and Next.js's dev server here. No NODE_ENV override —
+# Next.js sets it to "development" itself when `next dev` runs.
+FROM node:20-alpine AS dev
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+EXPOSE 3000
+CMD ["npm", "run", "dev"]
+
 FROM node:20-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules

@@ -1,20 +1,34 @@
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+import bcrypt
 from jose import jwt
-from passlib.context import CryptContext
 
 from app.core.config import settings
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+# bcrypt has a hard 72-byte input cap. Historically passlib silently
+# truncated; we do the same explicitly to avoid the brittle passlib +
+# bcrypt version detection that breaks across bcrypt 4.x/5.x. A real user
+# can't hit this with our 128-char limit unless their password is mostly
+# multi-byte characters, in which case truncation is still a stable outcome.
+_BCRYPT_MAX_BYTES = 72
+
+
+def _to_bcrypt_bytes(password: str) -> bytes:
+    return password.encode("utf-8")[:_BCRYPT_MAX_BYTES]
 
 
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    return bcrypt.hashpw(_to_bcrypt_bytes(password), bcrypt.gensalt()).decode("utf-8")
 
 
 def verify_password(plain: str, hashed: str) -> bool:
-    return pwd_context.verify(plain, hashed)
+    try:
+        return bcrypt.checkpw(_to_bcrypt_bytes(plain), hashed.encode("utf-8"))
+    except ValueError:
+        # checkpw raises on malformed stored hashes (e.g. user table corrupted).
+        return False
 
 
 def _create_token(subject: str, expires_delta: timedelta, token_type: str) -> str:

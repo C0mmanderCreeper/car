@@ -10,14 +10,16 @@
       "title": "Log in",
       "email": "Email",
       "password": "Password",
-      "submit": "Log in"
+      "submit": "Log in",
+      "submitting": "Logging in…"
     },
     "register": {
       "title": "Register",
       "email": "Email",
       "displayName": "Display name",
       "password": "Password",
-      "submit": "Create account"
+      "submit": "Create account",
+      "submitting": "Creating account…"
     },
     "errors": {
       "invalid_credentials": "Email or password is incorrect.",

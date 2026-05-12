@@ -1,0 +1,12 @@
+"""Stable, machine-readable error codes returned in `HTTPException.detail`.
+
+The frontend resolves these to localized strings — never put user-facing
+English text in `detail`. See CLAUDE.md → Localization.
+"""
+
+AUTH_EMAIL_TAKEN = "auth.email_taken"
+AUTH_INVALID_CREDENTIALS = "auth.invalid_credentials"
+AUTH_INVALID_TOKEN = "auth.invalid_token"
+AUTH_EXPIRED_TOKEN = "auth.expired_token"
+AUTH_USER_NOT_FOUND = "auth.user_not_found"
+AUTH_NOT_AUTHENTICATED = "auth.not_authenticated"
