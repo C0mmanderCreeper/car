@@ -6,6 +6,16 @@ __pycache__/
 # C extensions
 *.so
 
+
+# Node / Next.js
+node_modules/
+.next/
+.env*.local
+
+# Env files (general)
+.env
+.env.local
+
 # Distribution / packaging
 .Python
 build/
