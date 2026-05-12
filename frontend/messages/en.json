@@ -29,6 +29,13 @@
   },
   "dashboard": {
     "title": "My quizzes",
-    "empty": "No quizzes yet."
+    "empty": "No quizzes yet. Create your first one to get started.",
+    "loading": "Loading quizzes…",
+    "create": "Create quiz",
+    "creating": "Creating…",
+    "delete": "Delete",
+    "deleteLabel": "Delete {title}",
+    "untitled": "Untitled quiz",
+    "loadError": "Couldn't load your quizzes. Please try again."
   }
 }

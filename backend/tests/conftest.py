@@ -2,14 +2,13 @@
 
 Tests run against an in-memory SQLite database via aiosqlite, with the
 `get_db` dependency overridden per test. This is a pragmatic stopgap —
-the production target is Postgres, and the User model uses a portable
-``sqlalchemy.Uuid`` to keep both backends happy. Once we wire up
-testcontainers (see project docs) this fixture should swap to a real
-Postgres + Alembic migrations.
+the production target is Postgres, and models use cross-dialect column
+types (``sqlalchemy.Uuid``, ``JSON().with_variant(JSONB, "postgresql")``)
+to keep both backends happy. Once we wire up testcontainers (see project
+docs) this fixture should swap to a real Postgres + Alembic migrations.
 
-Only the ``users`` table is created here. Quiz/Session models use
-Postgres-specific ``JSONB`` and shouldn't be touched by tests that
-rely on this fixture.
+The ``Session`` model still uses Postgres-specific ``UUID`` columns and is
+not created here — tests that need live sessions should opt into Postgres.
 """
 from collections.abc import AsyncIterator
 
@@ -20,6 +19,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.core.database import get_db
 from app.main import app
+from app.models.quiz import Quiz
 from app.models.user import User
 
 
@@ -33,6 +33,7 @@ async def db_session() -> AsyncIterator[AsyncSession]:
     )
     async with engine.begin() as conn:
         await conn.run_sync(User.__table__.create)
+        await conn.run_sync(Quiz.__table__.create)
     session_factory = async_sessionmaker(bind=engine, expire_on_commit=False, autoflush=False)
     async with session_factory() as session:
         yield session

@@ -10,3 +10,7 @@ AUTH_INVALID_TOKEN = "auth.invalid_token"
 AUTH_EXPIRED_TOKEN = "auth.expired_token"
 AUTH_USER_NOT_FOUND = "auth.user_not_found"
 AUTH_NOT_AUTHENTICATED = "auth.not_authenticated"
+
+# Quizzes intentionally collapse "exists but you don't own it" into not_found
+# so the API doesn't leak the existence of other users' quiz IDs.
+QUIZ_NOT_FOUND = "quiz.not_found"

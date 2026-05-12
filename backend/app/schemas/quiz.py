@@ -1,6 +1,8 @@
+import uuid
+from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 ComponentType = Literal[
     "text",
@@ -36,18 +38,22 @@ class SlidesDocument(BaseModel):
     slides: list[Slide] = Field(default_factory=list)
 
 
-class QuizBase(BaseModel):
-    title: str = "Untitled quiz"
-
-
-class QuizCreate(QuizBase):
-    pass
+class QuizCreate(BaseModel):
+    title: str = Field(default="Untitled quiz", min_length=1, max_length=200)
 
 
 class QuizUpdate(BaseModel):
-    title: str | None = None
+    title: str | None = Field(default=None, min_length=1, max_length=200)
 
 
-class QuizRead(QuizBase):
-    id: str
+class QuizSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    title: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class QuizRead(QuizSummary):
     slides: dict[str, Any] = Field(default_factory=dict)
