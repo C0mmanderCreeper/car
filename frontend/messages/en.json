@@ -1,0 +1,32 @@
+{
+  "home": {
+    "tagline": "Call And Response — quiz platform",
+    "login": "Login",
+    "register": "Register",
+    "dashboard": "Dashboard"
+  },
+  "auth": {
+    "login": {
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log in"
+    },
+    "register": {
+      "title": "Register",
+      "email": "Email",
+      "displayName": "Display name",
+      "password": "Password",
+      "submit": "Create account"
+    },
+    "errors": {
+      "invalid_credentials": "Email or password is incorrect.",
+      "email_taken": "An account with this email already exists.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "dashboard": {
+    "title": "My quizzes",
+    "empty": "No quizzes yet."
+  }
+}
