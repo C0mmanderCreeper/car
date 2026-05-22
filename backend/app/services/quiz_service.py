@@ -5,6 +5,7 @@ Routers should catch :class:`QuizError` and translate the code into an
 reusable from non-HTTP contexts (e.g. session start, CLI seeding).
 """
 import uuid
+from typing import Any
 
 from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -61,3 +62,25 @@ async def delete_quiz(db: AsyncSession, owner_id: uuid.UUID, quiz_id: uuid.UUID)
     quiz = await get_quiz(db, owner_id, quiz_id)
     await db.delete(quiz)
     await db.commit()
+
+
+async def get_slides(
+    db: AsyncSession, owner_id: uuid.UUID, quiz_id: uuid.UUID
+) -> dict[str, Any]:
+    quiz = await get_quiz(db, owner_id, quiz_id)
+    return quiz.slides
+
+
+async def save_slides(
+    db: AsyncSession,
+    owner_id: uuid.UUID,
+    quiz_id: uuid.UUID,
+    slides: dict[str, Any],
+) -> dict[str, Any]:
+    quiz = await get_quiz(db, owner_id, quiz_id)
+    # Assign a fresh dict so SQLAlchemy detects the change on JSON/JSONB columns
+    # (in-place mutation of the existing dict would not flip the dirty flag).
+    quiz.slides = slides
+    await db.commit()
+    await db.refresh(quiz)
+    return quiz.slides

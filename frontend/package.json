@@ -23,7 +23,15 @@
     "@dnd-kit/sortable": "^8.0.0",
     "react-rnd": "^10.4.13",
     "clsx": "^2.1.1",
-    "tailwind-merge": "^2.5.2"
+    "tailwind-merge": "^2.5.2",
+    "@tiptap/core": "^2.10.0",
+    "@tiptap/pm": "^2.10.0",
+    "@tiptap/react": "^2.10.0",
+    "@tiptap/starter-kit": "^2.10.0",
+    "@tiptap/extension-text-style": "^2.10.0",
+    "@tiptap/extension-color": "^2.10.0",
+    "@tiptap/extension-font-family": "^2.10.0",
+    "@tiptap/extension-text-align": "^2.10.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.46.0",

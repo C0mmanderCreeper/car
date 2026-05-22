@@ -14,3 +14,12 @@ AUTH_NOT_AUTHENTICATED = "auth.not_authenticated"
 # Quizzes intentionally collapse "exists but you don't own it" into not_found
 # so the API doesn't leak the existence of other users' quiz IDs.
 QUIZ_NOT_FOUND = "quiz.not_found"
+
+# Media follows the same not_found-for-not-owned convention as quizzes.
+MEDIA_FOLDER_NOT_FOUND = "media.folder_not_found"
+MEDIA_ASSET_NOT_FOUND = "media.asset_not_found"
+# A folder can't be its own ancestor (would create a cycle in the tree).
+MEDIA_FOLDER_CYCLE = "media.folder_cycle"
+MEDIA_UNSUPPORTED_TYPE = "media.unsupported_type"
+MEDIA_FILE_TOO_LARGE = "media.file_too_large"
+MEDIA_EMPTY_FILE = "media.empty_file"

@@ -8,7 +8,10 @@ import { useEffect, useState } from "react";
 import { ApiError } from "@/lib/api-error";
 import { createQuiz, deleteQuiz, listQuizzes, type QuizSummary } from "@/lib/quizzes";
 
-type LoadState = { kind: "loading" } | { kind: "ready"; quizzes: QuizSummary[] } | { kind: "error" };
+type LoadState =
+  | { kind: "loading" }
+  | { kind: "ready"; quizzes: QuizSummary[] }
+  | { kind: "error" };
 
 export default function DashboardPage() {
   const t = useTranslations("dashboard");
@@ -75,13 +78,18 @@ export default function DashboardPage() {
     <main className="mx-auto max-w-3xl p-8">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
-        <button
-          onClick={onCreate}
-          disabled={creating}
-          className="bg-black px-4 py-2 text-white disabled:opacity-50"
-        >
-          {creating ? t("creating") : t("create")}
-        </button>
+        <div className="flex items-center gap-2">
+          <Link href="/media" className="border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50">
+            {t("media")}
+          </Link>
+          <button
+            onClick={onCreate}
+            disabled={creating}
+            className="bg-black px-4 py-2 text-white disabled:opacity-50"
+          >
+            {creating ? t("creating") : t("create")}
+          </button>
+        </div>
       </div>
 
       {actionError !== null && (
@@ -90,9 +98,7 @@ export default function DashboardPage() {
         </p>
       )}
 
-      {state.kind === "loading" && (
-        <p className="text-sm text-gray-600">{t("loading")}</p>
-      )}
+      {state.kind === "loading" && <p className="text-sm text-gray-600">{t("loading")}</p>}
 
       {state.kind === "error" && (
         <p role="alert" className="text-sm text-red-600">
@@ -107,10 +113,7 @@ export default function DashboardPage() {
       {state.kind === "ready" && state.quizzes.length > 0 && (
         <ul className="grid gap-2">
           {state.quizzes.map((quiz) => (
-            <li
-              key={quiz.id}
-              className="flex items-center justify-between border p-3"
-            >
+            <li key={quiz.id} className="flex items-center justify-between border p-3">
               <Link href={`/editor/${quiz.id}`} className="flex-1 font-medium">
                 {quiz.title}
               </Link>

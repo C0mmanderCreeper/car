@@ -5,6 +5,12 @@
     "register": "Register",
     "dashboard": "Dashboard"
   },
+  "header": {
+    "menuLabel": "Account menu",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Log out"
+  },
   "auth": {
     "login": {
       "title": "Log in",
@@ -29,6 +35,7 @@
   },
   "dashboard": {
     "title": "My quizzes",
+    "media": "Media library",
     "empty": "No quizzes yet. Create your first one to get started.",
     "loading": "Loading quizzes…",
     "create": "Create quiz",
@@ -37,5 +44,130 @@
     "deleteLabel": "Delete {title}",
     "untitled": "Untitled quiz",
     "loadError": "Couldn't load your quizzes. Please try again."
+  },
+  "editor": {
+    "loading": "Loading editor…",
+    "loadError": "Couldn't load this quiz.",
+    "titlePlaceholder": "Untitled quiz",
+    "editTitle": "Edit quiz title",
+    "back": "Back to dashboard",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "unsaved": "Unsaved changes",
+    "saveError": "Couldn't save. Try again.",
+    "preview": "Preview",
+    "startSession": "Start session",
+    "insert": {
+      "text": "Text",
+      "image": "Image",
+      "video": "Video",
+      "audio": "Audio",
+      "question": "Question",
+      "timer": "Timer"
+    },
+    "slides": {
+      "title": "Slides",
+      "add": "Add slide",
+      "delete": "Delete slide",
+      "deleteLabel": "Delete slide {n}",
+      "slideLabel": "Slide {n}",
+      "selectLabel": "Select slide {n}"
+    },
+    "components": {
+      "title": "Components",
+      "empty": "Drop or insert components onto the canvas.",
+      "selectLabel": "Select {label}",
+      "label": {
+        "text": "Text",
+        "image": "Image",
+        "video": "Video",
+        "audio": "Audio",
+        "single_choice": "Single choice",
+        "multiple_choice": "Multiple choice",
+        "free_text": "Free text",
+        "timer": "Timer",
+        "info": "Info"
+      }
+    },
+    "properties": {
+      "title": "Properties",
+      "none": "Select a component to edit its properties.",
+      "content": "Content",
+      "src": "URL",
+      "srcPlaceholder": "https://…",
+      "media": "Media library",
+      "chooseMedia": "Choose media",
+      "changeMedia": "Change media",
+      "clearMedia": "Clear",
+      "background": "Background",
+      "questionType": "Question type",
+      "points": "Points",
+      "timer": "Timer (s)",
+      "options": "Options",
+      "option": "Option {n}",
+      "addOption": "Add option",
+      "removeOption": "Remove option {n}",
+      "correct": "Correct answer",
+      "delete": "Delete component",
+      "colorNone": "No color",
+      "colorCustom": "Custom color",
+      "font": "Font",
+      "fontSize": "Font size",
+      "textColor": "Text color",
+      "alignment": "Alignment",
+      "fontOption": {
+        "default": "Default",
+        "sans": "Sans",
+        "serif": "Serif",
+        "mono": "Mono"
+      },
+      "align": {
+        "left": "Left",
+        "center": "Center",
+        "right": "Right",
+        "justify": "Justify"
+      }
+    },
+    "zoom": {
+      "in": "Zoom in",
+      "out": "Zoom out",
+      "reset": "Reset zoom to 100%"
+    },
+    "imageEmpty": "No image",
+    "videoEmpty": "No video",
+    "audioEmpty": "No audio"
+  },
+  "media": {
+    "title": "Media library",
+    "back": "Back to dashboard",
+    "folders": "Folders",
+    "newFolder": "New folder",
+    "newFolderName": "New folder",
+    "allMedia": "All media",
+    "unfiled": "Unfiled",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "loading": "Loading media…",
+    "empty": "No media here yet. Upload a file to get started.",
+    "loadError": "Couldn't load your media. Please try again.",
+    "folderError": "Couldn't update the folder. Please try again.",
+    "assetError": "Couldn't update the file. Please try again.",
+    "renameFolder": "Folder name",
+    "renameFolderLabel": "Rename folder {name}",
+    "deleteFolderLabel": "Delete folder {name}",
+    "renameAsset": "File name",
+    "renameAssetLabel": "Rename {name}",
+    "moveAssetLabel": "Move {name} to folder",
+    "deleteAssetLabel": "Delete {name}",
+    "selectAsset": "Select {name}",
+    "pickerTitle": "Choose media",
+    "close": "Close",
+    "uploadError": {
+      "unsupportedType": "That file type isn't supported. Use an image, video, or audio file.",
+      "tooLarge": "That file is too large to upload.",
+      "empty": "That file is empty.",
+      "unknown": "Upload failed. Please try again."
+    }
   }
 }
