@@ -66,7 +66,8 @@
       "video": "Video",
       "audio": "Audio",
       "question": "Question",
-      "timer": "Timer"
+      "timer": "Timer",
+      "scoreboard": "Scoreboard"
     },
     "slides": {
       "title": "Slides",
@@ -89,7 +90,8 @@
         "multiple_choice": "Multiple choice",
         "free_text": "Free text",
         "timer": "Timer",
-        "info": "Info"
+        "info": "Info",
+        "scoreboard": "Scoreboard"
       }
     },
     "properties": {
@@ -105,6 +107,7 @@
       "background": "Background",
       "questionType": "Question type",
       "points": "Points",
+      "step": "Point step",
       "timer": "Timer (s)",
       "options": "Options",
       "option": "Option {n}",
@@ -207,6 +210,9 @@
     "backToDashboard": "Back to dashboard",
     "slideProgress": "Slide {current} of {total}",
     "answersIn": "{count} / {total} answered",
-    "correctAnswer": "Correct answer"
+    "correctAnswer": "Correct answer",
+    "scoreboard": "Scoreboard",
+    "addPoints": "Add {points, plural, one {# point} other {# points}} to {name}",
+    "removePoints": "Remove {points, plural, one {# point} other {# points}} from {name}"
   }
 }

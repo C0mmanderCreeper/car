@@ -105,7 +105,10 @@ export const useSessionStore = create<SessionState>((set) => ({
           };
         case "answers":
           return { answerCount: message.count };
-        case "results":
+        case "results": {
+          // Fold the revealed scores back into the roster so a scoreboard
+          // component on a later slide shows up-to-date totals.
+          const scores = new Map(message.leaderboard.map((row) => [row.id, row.score]));
           return {
             results: {
               index: message.index,
@@ -113,6 +116,16 @@ export const useSessionStore = create<SessionState>((set) => ({
               points: message.points,
               leaderboard: message.leaderboard,
             },
+            leaderboard: message.leaderboard,
+            participants: state.participants.map((p) => ({
+              ...p,
+              score: scores.get(p.id) ?? p.score,
+            })),
+          };
+        }
+        case "scores":
+          return {
+            participants: message.participants,
             leaderboard: message.leaderboard,
           };
         case "ended":

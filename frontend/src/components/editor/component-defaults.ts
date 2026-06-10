@@ -35,4 +35,6 @@ export const COMPONENT_DEFAULTS: Record<ComponentType, ComponentDefaults> = {
   free_text: { w: 320, h: 80, data: { answer: "", points: 100, timer: 30 } },
   timer: { w: 120, h: 40, data: { seconds: 30 } },
   info: { w: 320, h: 80, data: { content: "Info" } },
+  // `step` is the amount the host's +/- buttons add or remove per click.
+  scoreboard: { w: 300, h: 260, data: { step: 100 } },
 };

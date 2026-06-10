@@ -175,6 +175,39 @@ def test_reconnect_keeps_score_and_renames() -> None:
     assert again.name == "Alice2"
 
 
+def test_adjust_score_adds_and_removes_points() -> None:
+    rt = SessionRuntime(slides=[_single_choice_slide()])
+    rt.add_participant("a", "Alice")
+    assert rt.adjust_score("a", 50) is True
+    assert rt.participants["a"].score == 50
+    assert rt.adjust_score("a", -20) is True
+    assert rt.participants["a"].score == 30
+
+
+def test_adjust_score_clamps_at_zero() -> None:
+    rt = SessionRuntime(slides=[_single_choice_slide()])
+    rt.add_participant("a", "Alice")
+    rt.adjust_score("a", 10)
+    rt.adjust_score("a", -999)
+    assert rt.participants["a"].score == 0
+
+
+def test_adjust_score_unknown_participant_is_rejected() -> None:
+    rt = SessionRuntime(slides=[_single_choice_slide()])
+    assert rt.adjust_score("ghost", 10) is False
+
+
+def test_adjust_score_combines_with_question_scoring() -> None:
+    # Manual adjustments and reveal() points accumulate on the same score.
+    rt = SessionRuntime(slides=[_single_choice_slide(correct=1, points=100)])
+    rt.add_participant("a", "Alice")
+    rt.start()
+    rt.submit_answer("a", 1)
+    rt.reveal()
+    rt.adjust_score("a", -30)
+    assert rt.participants["a"].score == 70
+
+
 def test_leaderboard_sorted_by_score_then_name() -> None:
     rt = SessionRuntime(slides=[_single_choice_slide(correct=1, points=100)])
     rt.add_participant("a", "Bob")

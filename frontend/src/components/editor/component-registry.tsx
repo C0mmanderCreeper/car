@@ -169,6 +169,28 @@ function SingleChoiceRenderer({ component }: { component: SlideComponent }) {
   );
 }
 
+function ScoreboardRenderer() {
+  const t = useTranslations("editor.components.label");
+  // Editor-only placeholder: live player rows only exist during a session, so
+  // the canvas shows the heading plus skeleton rows to convey size and layout.
+  return (
+    <div className="flex h-full w-full flex-col gap-1.5 overflow-hidden rounded bg-white/80 p-2">
+      <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+        {t("scoreboard")}
+      </span>
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="flex items-center justify-between rounded bg-gray-100 px-2 py-1.5"
+        >
+          <span aria-hidden="true" className="h-2 w-20 rounded bg-gray-300" />
+          <span aria-hidden="true" className="h-2 w-8 rounded bg-gray-300" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function FallbackRenderer({ component }: { component: SlideComponent }) {
   return (
     <div className="flex h-full w-full items-center justify-center bg-gray-100 text-xs text-gray-500">
@@ -264,6 +286,15 @@ export const COMPONENT_REGISTRY: Record<ComponentType, ComponentDef> = {
     defaults: COMPONENT_DEFAULTS.info,
     fields: [BACKGROUND_COLOR_FIELD],
     render: (c) => <TextRenderer component={c} />,
+  },
+  scoreboard: {
+    type: "scoreboard",
+    defaults: COMPONENT_DEFAULTS.scoreboard,
+    fields: [
+      { kind: "number", key: "step", labelKey: "step", min: 1 },
+      BACKGROUND_COLOR_FIELD,
+    ],
+    render: () => <ScoreboardRenderer />,
   },
 };
 

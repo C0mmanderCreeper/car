@@ -59,6 +59,18 @@ class SessionRuntime:
         self.participants.pop(participant_id, None)
         self._answers.pop(participant_id, None)
 
+    def adjust_score(self, participant_id: str, delta: int) -> bool:
+        """Manually change a participant's score (host scoreboard +/- controls).
+
+        Scores are clamped at zero so removing points can't push a player
+        negative. Returns ``True`` if the participant exists.
+        """
+        participant = self.participants.get(participant_id)
+        if participant is None:
+            return False
+        participant.score = max(0, participant.score + delta)
+        return True
+
     def participants_public(self) -> list[dict[str, Any]]:
         return [{"id": p.id, "name": p.name, "score": p.score} for p in self.participants.values()]
 

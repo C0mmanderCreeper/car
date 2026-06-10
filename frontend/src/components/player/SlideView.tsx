@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import type { SlideComponent, Slide } from "@/lib/slides";
+import { Scoreboard } from "@/components/player/Scoreboard";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "@/store/quiz-store";
 
 // Read-only slide renderer shared by the host stage and the player screen.
@@ -17,7 +18,13 @@ function optionLetter(index: number): string {
   return String.fromCharCode(65 + index);
 }
 
-function ComponentView({ component }: { component: SlideComponent }) {
+function ComponentView({
+  component,
+  onAdjustScore,
+}: {
+  component: SlideComponent;
+  onAdjustScore?: (participantId: string, delta: number) => void;
+}) {
   const t = useTranslations("session");
 
   switch (component.type) {
@@ -69,6 +76,8 @@ function ComponentView({ component }: { component: SlideComponent }) {
           {t("freeTextPrompt")}
         </div>
       );
+    case "scoreboard":
+      return <Scoreboard component={component} onAdjustScore={onAdjustScore} />;
     case "timer":
       return (
         <div className="flex h-full w-full items-center justify-center rounded bg-gray-900 text-sm font-semibold text-white">
@@ -80,7 +89,16 @@ function ComponentView({ component }: { component: SlideComponent }) {
   }
 }
 
-export function SlideView({ slide, className }: { slide: Slide; className?: string }) {
+export function SlideView({
+  slide,
+  className,
+  onAdjustScore,
+}: {
+  slide: Slide;
+  className?: string;
+  // Host-only: enables the +/- controls on scoreboard components.
+  onAdjustScore?: (participantId: string, delta: number) => void;
+}) {
   return (
     <div
       className={`relative aspect-video w-full overflow-hidden rounded-lg border ${className ?? ""}`}
@@ -97,7 +115,7 @@ export function SlideView({ slide, className }: { slide: Slide; className?: stri
             height: `${(component.h / CANVAS_HEIGHT) * 100}%`,
           }}
         >
-          <ComponentView component={component} />
+          <ComponentView component={component} onAdjustScore={onAdjustScore} />
         </div>
       ))}
     </div>

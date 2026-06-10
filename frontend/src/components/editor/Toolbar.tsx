@@ -11,7 +11,14 @@ import { createSession } from "@/lib/sessions";
 import { saveSlides } from "@/lib/slides";
 import { type ComponentType, useQuizStore } from "@/store/quiz-store";
 
-type InsertKey = "text" | "image" | "video" | "audio" | "question" | "timer";
+type InsertKey =
+  | "text"
+  | "image"
+  | "video"
+  | "audio"
+  | "question"
+  | "timer"
+  | "scoreboard";
 
 const PALETTE: ReadonlyArray<{ type: ComponentType; labelKey: InsertKey }> = [
   { type: "text", labelKey: "text" },
@@ -20,6 +27,7 @@ const PALETTE: ReadonlyArray<{ type: ComponentType; labelKey: InsertKey }> = [
   { type: "audio", labelKey: "audio" },
   { type: "single_choice", labelKey: "question" },
   { type: "timer", labelKey: "timer" },
+  { type: "scoreboard", labelKey: "scoreboard" },
 ];
 
 function PaletteButton({ type, label }: { type: ComponentType; label: string }) {

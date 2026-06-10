@@ -24,6 +24,7 @@ const COMPONENT_LABEL_KEYS = {
   free_text: "free_text",
   timer: "timer",
   info: "info",
+  scoreboard: "scoreboard",
 } as const satisfies Record<ComponentType, string>;
 
 // ─── Generic field renderers ─────────────────────────────────────────────

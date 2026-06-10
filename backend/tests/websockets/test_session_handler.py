@@ -126,7 +126,7 @@ async def test_host_start_broadcasts_slide(db_session: AsyncSession) -> None:
     sid = str(session.id)
     runtime, ws = _wire_runtime(sid, [_QUESTION_SLIDE])
     try:
-        await h._handle_host_message(db_session, sid, runtime, "start")
+        await h._handle_host_message(db_session, sid, runtime, {"type": "start"})
         assert "slide" in _types(ws)
         assert runtime.status == "running"
         refreshed = await session_service.get_session(db_session, session.id)
@@ -141,8 +141,8 @@ async def test_host_advance_past_end_broadcasts_ended(db_session: AsyncSession) 
     sid = str(session.id)
     runtime, ws = _wire_runtime(sid, [_QUESTION_SLIDE])
     try:
-        await h._handle_host_message(db_session, sid, runtime, "start")
-        await h._handle_host_message(db_session, sid, runtime, "advance")
+        await h._handle_host_message(db_session, sid, runtime, {"type": "start"})
+        await h._handle_host_message(db_session, sid, runtime, {"type": "advance"})
         assert "ended" in _types(ws)
         refreshed = await session_service.get_session(db_session, session.id)
         assert refreshed.status == Session.STATUS_ENDED
@@ -157,9 +157,9 @@ async def test_host_reveal_scores_and_broadcasts_results(db_session: AsyncSessio
     runtime, ws = _wire_runtime(sid, [_QUESTION_SLIDE])
     runtime.add_participant("p1", "Alice")
     try:
-        await h._handle_host_message(db_session, sid, runtime, "start")
+        await h._handle_host_message(db_session, sid, runtime, {"type": "start"})
         runtime.submit_answer("p1", 1)
-        await h._handle_host_message(db_session, sid, runtime, "reveal")
+        await h._handle_host_message(db_session, sid, runtime, {"type": "reveal"})
         results = [m for m in ws.sent if m["type"] == "results"]
         assert results and results[0]["correct"] == 1
         assert runtime.participants["p1"].score == 100
@@ -173,9 +173,49 @@ async def test_host_end_broadcasts_ended(db_session: AsyncSession) -> None:
     sid = str(session.id)
     runtime, ws = _wire_runtime(sid, [_QUESTION_SLIDE])
     try:
-        await h._handle_host_message(db_session, sid, runtime, "end")
+        await h._handle_host_message(db_session, sid, runtime, {"type": "end"})
         assert "ended" in _types(ws)
         assert runtime.status == "ended"
+    finally:
+        manager.unregister(sid, ws)
+        manager.drop(sid)
+
+
+async def test_host_adjust_score_broadcasts_scores(db_session: AsyncSession) -> None:
+    session = await _seed_session(db_session, [_QUESTION_SLIDE])
+    sid = str(session.id)
+    runtime, ws = _wire_runtime(sid, [_QUESTION_SLIDE])
+    runtime.add_participant("p1", "Alice")
+    try:
+        await h._handle_host_message(
+            db_session, sid, runtime, {"type": "adjust_score", "participantId": "p1", "delta": 50}
+        )
+        scores = [m for m in ws.sent if m["type"] == "scores"]
+        assert scores
+        assert scores[0]["participants"][0]["score"] == 50
+        assert scores[0]["leaderboard"][0]["score"] == 50
+        assert runtime.participants["p1"].score == 50
+    finally:
+        manager.unregister(sid, ws)
+        manager.drop(sid)
+
+
+async def test_host_adjust_score_invalid_payload_is_silent(db_session: AsyncSession) -> None:
+    session = await _seed_session(db_session, [_QUESTION_SLIDE])
+    sid = str(session.id)
+    runtime, ws = _wire_runtime(sid, [_QUESTION_SLIDE])
+    runtime.add_participant("p1", "Alice")
+    try:
+        # Unknown participant, non-int delta, bool delta → no broadcast, no change.
+        for message in (
+            {"type": "adjust_score", "participantId": "ghost", "delta": 50},
+            {"type": "adjust_score", "participantId": "p1", "delta": "50"},
+            {"type": "adjust_score", "participantId": "p1", "delta": True},
+            {"type": "adjust_score"},
+        ):
+            await h._handle_host_message(db_session, sid, runtime, message)
+        assert "scores" not in _types(ws)
+        assert runtime.participants["p1"].score == 0
     finally:
         manager.unregister(sid, ws)
         manager.drop(sid)

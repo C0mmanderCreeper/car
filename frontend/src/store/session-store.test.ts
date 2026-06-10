@@ -64,6 +64,41 @@ describe("session-store reducer", () => {
     expect(s.leaderboard[0].score).toBe(100);
   });
 
+  it("folds revealed scores into the roster", () => {
+    const store = useSessionStore.getState();
+    store.apply({
+      type: "lobby",
+      participants: [
+        { id: "a", name: "Alice", score: 0 },
+        { id: "b", name: "Bob", score: 0 },
+      ],
+    });
+    store.apply({
+      type: "results",
+      index: 0,
+      correct: 1,
+      points: 100,
+      leaderboard: [
+        { id: "a", name: "Alice", score: 100 },
+        { id: "b", name: "Bob", score: 0 },
+      ],
+    });
+    const s = useSessionStore.getState();
+    expect(s.participants.find((p) => p.id === "a")?.score).toBe(100);
+    expect(s.participants.find((p) => p.id === "b")?.score).toBe(0);
+  });
+
+  it("applies host score adjustments from a scores message", () => {
+    useSessionStore.getState().apply({
+      type: "scores",
+      participants: [{ id: "a", name: "Alice", score: 150 }],
+      leaderboard: [{ id: "a", name: "Alice", score: 150 }],
+    });
+    const s = useSessionStore.getState();
+    expect(s.participants[0].score).toBe(150);
+    expect(s.leaderboard[0].score).toBe(150);
+  });
+
   it("ends the session and keeps the final leaderboard", () => {
     useSessionStore.getState().apply({
       type: "ended",

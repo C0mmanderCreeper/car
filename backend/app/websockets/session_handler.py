@@ -14,6 +14,8 @@ Message protocol (JSON). Client → server:
     {"type": "advance"}                (host) go to the next slide / end
     {"type": "reveal"}                 (host) score + reveal current question
     {"type": "end"}                    (host) end the session now
+    {"type": "adjust_score",
+     "participantId": ..., "delta": ...}  (host) manual scoreboard adjustment
     {"type": "answer", "value": ...}   (player) answer the current question
 
 Server → client (broadcast unless noted):
@@ -23,6 +25,7 @@ Server → client (broadcast unless noted):
     {"type": "slide", ...}             current slide changed
     {"type": "answers", ...}           an answer came in (progress for the host)
     {"type": "results", ...}           question revealed (correct answer + board)
+    {"type": "scores", ...}            scores changed outside a reveal (host adjustment)
     {"type": "ended", "leaderboard"}   session over
 """
 from __future__ import annotations
@@ -90,6 +93,14 @@ def _ended_payload(runtime: SessionRuntime) -> dict[str, Any]:
     return {"type": "ended", "leaderboard": runtime.leaderboard()}
 
 
+def _scores_payload(runtime: SessionRuntime) -> dict[str, Any]:
+    return {
+        "type": "scores",
+        "participants": runtime.participants_public(),
+        "leaderboard": runtime.leaderboard(),
+    }
+
+
 def _state_payload(runtime: SessionRuntime) -> dict[str, Any]:
     """Full snapshot for a socket that just connected (host refresh / late join)."""
     return {
@@ -106,9 +117,10 @@ def _state_payload(runtime: SessionRuntime) -> dict[str, Any]:
 
 
 async def _handle_host_message(
-    db: AsyncSession, session_id: str, runtime: SessionRuntime, message_type: str | None
+    db: AsyncSession, session_id: str, runtime: SessionRuntime, message: dict[str, Any]
 ) -> None:
     sid = uuid.UUID(session_id)
+    message_type = message.get("type")
     if message_type == "start":
         runtime.start()
         await session_service.set_status(db, sid, runtime.status)
@@ -133,6 +145,17 @@ async def _handle_host_message(
         runtime.end()
         await session_service.set_status(db, sid, Session.STATUS_ENDED)
         await manager.broadcast(session_id, _ended_payload(runtime))
+    elif message_type == "adjust_score":
+        participant_id = message.get("participantId")
+        delta = message.get("delta")
+        # bool is an int subclass — reject it so {"delta": true} can't slip in.
+        if (
+            isinstance(participant_id, str)
+            and isinstance(delta, int)
+            and not isinstance(delta, bool)
+            and runtime.adjust_score(participant_id, delta)
+        ):
+            await manager.broadcast(session_id, _scores_payload(runtime))
 
 
 async def _handle_player_message(
@@ -208,7 +231,7 @@ async def session_socket(
             if not isinstance(message, dict):
                 continue
             if is_host:
-                await _handle_host_message(db, session_id, runtime, message.get("type"))
+                await _handle_host_message(db, session_id, runtime, message)
             elif participant_id is not None:
                 await _handle_player_message(session_id, runtime, participant_id, message)
     except WebSocketDisconnect:

@@ -14,6 +14,7 @@ ComponentType = Literal[
     "free_text",
     "timer",
     "info",
+    "scoreboard",
 ]
 
 

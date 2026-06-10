@@ -82,9 +82,17 @@ describe("Toolbar", () => {
     expect(active.components[0].type).toBe("single_choice");
   });
 
-  it("renders all six palette buttons", () => {
+  it("renders all seven palette buttons", () => {
     renderToolbar();
-    for (const label of ["Text", "Image", "Video", "Audio", "Question", "Timer"]) {
+    for (const label of [
+      "Text",
+      "Image",
+      "Video",
+      "Audio",
+      "Question",
+      "Timer",
+      "Scoreboard",
+    ]) {
       expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
     }
   });

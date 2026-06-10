@@ -169,7 +169,14 @@ export function HostSession({ sessionId, code }: { sessionId: string; code: stri
         )}
       </div>
 
-      {slide && <SlideView slide={slide} />}
+      {slide && (
+        <SlideView
+          slide={slide}
+          onAdjustScore={(participantId, delta) =>
+            send({ type: "adjust_score", participantId, delta })
+          }
+        />
+      )}
 
       {results && (
         <div className="flex flex-col gap-3">
