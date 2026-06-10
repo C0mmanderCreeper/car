@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { ApiError } from "@/lib/api-error";
 import { updateQuizTitle } from "@/lib/quizzes";
+import { createSession } from "@/lib/sessions";
 import { saveSlides } from "@/lib/slides";
 import { type ComponentType, useQuizStore } from "@/store/quiz-store";
 
@@ -133,6 +134,7 @@ export function Toolbar() {
   const markSaved = useQuizStore((s) => s.markSaved);
 
   const [saving, setSaving] = useState(false);
+  const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function onSave() {
@@ -150,6 +152,22 @@ export function Toolbar() {
       }
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function onStartSession() {
+    if (!quizId || starting) return;
+    setStarting(true);
+    setError(null);
+    try {
+      // Persist the latest canvas first — the session plays the saved quiz.
+      await saveSlides(quizId, asDocument());
+      markSaved();
+      const session = await createSession(quizId);
+      router.push(`/host/${session.id}?code=${session.code}`);
+    } catch {
+      setError(t("startSessionError"));
+      setStarting(false);
     }
   }
 
@@ -194,6 +212,14 @@ export function Toolbar() {
           className="rounded bg-black px-3 py-1.5 text-sm text-white disabled:opacity-50"
         >
           {saving ? t("saving") : t("save")}
+        </button>
+        <button
+          type="button"
+          onClick={onStartSession}
+          disabled={starting || !quizId}
+          className="rounded bg-violet-600 px-3 py-1.5 text-sm text-white transition hover:bg-violet-700 disabled:opacity-50"
+        >
+          {starting ? t("startingSession") : t("startSession")}
         </button>
       </div>
     </header>

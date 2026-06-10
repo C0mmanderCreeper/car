@@ -1,11 +1,10 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import bcrypt
 from jose import jwt
 
 from app.core.config import settings
-
 
 # bcrypt has a hard 72-byte input cap. Historically passlib silently
 # truncated; we do the same explicitly to avoid the brittle passlib +
@@ -35,8 +34,8 @@ def _create_token(subject: str, expires_delta: timedelta, token_type: str) -> st
     payload: dict[str, Any] = {
         "sub": subject,
         "type": token_type,
-        "iat": datetime.now(tz=timezone.utc),
-        "exp": datetime.now(tz=timezone.utc) + expires_delta,
+        "iat": datetime.now(tz=UTC),
+        "exp": datetime.now(tz=UTC) + expires_delta,
     }
     return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
 

@@ -1,6 +1,5 @@
 from httpx import AsyncClient
 
-
 REGISTER_PAYLOAD = {
     "email": "creator@example.com",
     "password": "correct horse battery",

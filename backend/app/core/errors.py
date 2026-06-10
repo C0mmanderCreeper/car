@@ -23,3 +23,14 @@ MEDIA_FOLDER_CYCLE = "media.folder_cycle"
 MEDIA_UNSUPPORTED_TYPE = "media.unsupported_type"
 MEDIA_FILE_TOO_LARGE = "media.file_too_large"
 MEDIA_EMPTY_FILE = "media.empty_file"
+
+# Live sessions. Starting a session requires owning the quiz; joining by code
+# is public, so an unknown code collapses to a single not_found.
+SESSION_NOT_FOUND = "session.not_found"
+# The quiz to host doesn't exist or isn't owned by the caller (mirrors the
+# quiz not_found-for-not-owned convention).
+SESSION_QUIZ_NOT_FOUND = "session.quiz_not_found"
+# Can't host a quiz that has no slides to play.
+SESSION_EMPTY_QUIZ = "session.empty_quiz"
+# The session is over; it can't be joined or acted on anymore.
+SESSION_ENDED = "session.ended"

@@ -1,18 +1,32 @@
-from pydantic import BaseModel
+import uuid
+
+from pydantic import BaseModel, ConfigDict
 
 
 class SessionCreate(BaseModel):
-    quiz_id: str
+    quiz_id: uuid.UUID
 
 
 class SessionRead(BaseModel):
-    id: str
-    quiz_id: str
+    """Returned to the host after starting a session."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    quiz_id: uuid.UUID
     code: str
     status: str
 
 
 class SessionJoin(BaseModel):
-    session_id: str
-    quiz_id: str
+    """Returned to an anonymous player resolving a join code.
+
+    Carries just enough to open the WebSocket — no host identity or quiz
+    internals are leaked.
+    """
+
+    model_config = ConfigDict(from_attributes=True)
+
+    session_id: uuid.UUID
+    code: str
     status: str

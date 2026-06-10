@@ -8,7 +8,6 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
 
-
 # Postgres gets JSONB (indexable, type-checked); other dialects (SQLite, used
 # by the test fixture) fall back to portable JSON so the model can be created
 # without Postgres-specific extensions.

@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import auth, media, quizzes, slides, sessions
+from app.api.v1 import auth, media, quizzes, sessions, slides
 from app.websockets.session_handler import router as ws_router
 
 app = FastAPI(title="C.A.R", version="0.1.0")

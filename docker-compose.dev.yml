@@ -3,12 +3,16 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+      target: dev
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     volumes:
       - ./backend:/app
     environment:
       - PYTHONDONTWRITEBYTECODE=1
       - PYTHONUNBUFFERED=1
+      # Same Windows/macOS bind-mount caveat as the frontend: make uvicorn's
+      # watchfiles reloader poll so backend edits trigger a reload.
+      - WATCHFILES_FORCE_POLLING=true
 
   frontend:
     build:
@@ -20,3 +24,8 @@ services:
       - ./frontend:/app
       - /app/node_modules
       - /app/.next
+    environment:
+      # On Windows/macOS, host file changes don't emit inotify events inside the
+      # Linux container, so Next's watcher misses edits over the bind mount.
+      # Poll instead so hot reload actually fires without a rebuild.
+      - WATCHPACK_POLLING=true
