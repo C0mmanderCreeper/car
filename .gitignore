@@ -226,3 +226,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local AI assistant context (not tracked)
+CLAUDE.md
